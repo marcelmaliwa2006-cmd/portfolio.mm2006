@@ -192,14 +192,17 @@ footer{border-top:1px solid var(--ink);font-size:13px;display:flex;justify-conte
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto;transition:none!important}}
 
+/* headline: always one line, hand-spaced letters */
+.hero h1{white-space:nowrap;letter-spacing:0;font-kerning:none;font-size:min(172.2px,calc((100vw - 66px)/6.456))}
+.hero h1 span{display:inline-block}
+
 /* ---------- animations ---------- */
 /* Movement uses translate/rotate/scale so it adds to each card's own tilt. Content is only hidden when the script is running. */
 .bar nav a{background:linear-gradient(currentColor,currentColor) 0 100%/0 1.5px no-repeat;transition:background-size .3s}
 .bar nav a:hover{background-size:100% 1.5px}
 .sk span{transition:translate .2s}
 .sk span:hover{translate:0 -3px}
-.anim .hero h1{white-space:nowrap}
-.anim .hero h1 span{display:inline-block;animation:letter .8s cubic-bezier(.2,1.2,.3,1) both;animation-delay:calc(var(--i)*45ms)}
+.anim .hero h1 span{animation:letter .8s cubic-bezier(.2,1.2,.3,1) both;animation-delay:calc(var(--i)*45ms)}
 .anim .folder{animation:folder .9s .15s cubic-bezier(.2,.9,.25,1) both}
 .anim .folder::after{animation:paper .7s .85s cubic-bezier(.2,1.4,.4,1) both}
 .anim .c1{animation-delay:.75s}
@@ -232,7 +235,7 @@ footer{border-top:1px solid var(--ink);font-size:13px;display:flex;justify-conte
   <div class="bar"><a href="#top">PORTFOLIO</a><span>MARKETING &amp; INFORMATION SYSTEMS</span><nav><a href="#intro">About</a><a href="#casestudy">Case study</a><a href="#experience">Experience</a><a href="#posts">Posts</a><a href="Marcel-Maliwa-Resume.pdf" data-resume download>Resume</a><a href="#contact">Contact</a></nav><span>2026</span></div>
 
   <header class="hero" id="top">
-    <h1>Portfolio</h1>
+    <h1 aria-label="Portfolio"><span aria-hidden="true" style="--i:0;margin-left:-0.068em">P</span><span aria-hidden="true" style="--i:1;margin-left:-0.054em">o</span><span aria-hidden="true" style="--i:2;margin-left:-0.034em">r</span><span aria-hidden="true" style="--i:3;margin-left:-0.006em">t</span><span aria-hidden="true" style="--i:4;margin-left:-0.006em">f</span><span aria-hidden="true" style="--i:5;margin-left:-0.025em">o</span><span aria-hidden="true" style="--i:6;margin-left:-0.049em">l</span><span aria-hidden="true" style="--i:7;margin-left:-0.057em">i</span><span aria-hidden="true" style="--i:8;margin-left:-0.044em">o</span></h1>
     <div class="stage">
       <div class="folder"><i></i></div>
       <div class="chip c1"><b>Seattle, WA</b>UW Foster School of Business</div>
@@ -423,10 +426,6 @@ POSTS.forEach(function(p){
 (function(){
   if(!("IntersectionObserver" in window)||matchMedia("(prefers-reduced-motion:reduce)").matches)return;
   var $=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
-
-  var h1=document.querySelector(".hero h1"),word=h1.textContent;
-  h1.setAttribute("aria-label",word);
-  h1.innerHTML=word.split("").map(function(c,i){return '<span aria-hidden="true" style="--i:'+i+'">'+c+'</span>'}).join("");
 
   /* [what to reveal, style, delay between neighbours in ms] */
   [[".panel","",0],[".tabs span","tabup",120],
